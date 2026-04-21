@@ -93,17 +93,17 @@ Comments:
 
 - SPARQL queries could be externalized for maintenance but ok for this assignment. Note: they are sanitized which is a good point
 - Error management was well implemented, per Exception type
-- Outliers cleaning (`filter_scope_outliers`) is performed in the WikiData client as this is a WikiData issue but I would have done it in the harmonization layer. Acceptable for this assignment (#2)[https://github.com/matt-grain/museum-analysis/issues/1]
+- Outliers cleaning (`filter_scope_outliers`) is performed in the WikiData client as this is a WikiData issue but I would have done it in the harmonization layer. Acceptable for this assignment [#2](https://github.com/matt-grain/museum-analysis/issues/1)
 - IngestionWorkflow repository dependencies are well injected and used to call the repository CRUD, rollback supported.
 - In Repositories (thru SQLAlchemy) I noticed: 
    - no configuration for the SQLAlchemy's QueuePool. Ok for this assignment.
    - the lack of exception management even if SQLAlchemy is managing some of them, a a BaseRepository that wraps execute/scalars in a decorator converting OperationalError → DatabaseUnavailableError, IntegrityError -> DataConsistencyError is required. (#1)[https://github.com/matt-grain/museum-analysis/issues/1]
-   - some SELECT queries are paginated, some are not and some other are partially paginated. It makes sense for this dataset, but not scalable (#3)[https://github.com/matt-grain/museum-analysis/issues/3]
+   - some SELECT queries are paginated, some are not and some other are partially paginated. It makes sense for this dataset, but not scalable [#3](https://github.com/matt-grain/museum-analysis/issues/3)
 - SQLAlchemy models are well defined, one unique_index missing [#7](https://github.com/matt-grain/museum-analysis/issues/7)
 
 #### APIs, Services and Domain Objects (Schemas)
 
-- No issues found in routers, SoC well implementend (openAPI Description (except one obsolete description,#5, Dep injection router/service/repo boundaries, pagination/api_key when needed)
+- No issues found in routers, SoC well implementend (openAPI Description (except one obsolete description, [#5](https://github.com/matt-grain/museum-analysis/issues/5), Dep injection router/service/repo boundaries, pagination/api_key when needed)
 - DTO vs Domain objects: DTO generated in Services as harness optimizes for thin and mechanical HTTP routers. Services: "Receive and return Pydantic schemas or domain primitives. Repositories: "Return ORM model instances to services (services convert to schemas)."My personal default is Pattern A — services return domain objects, routers convert — because it keeps services framework-agnostic but both are acceptable.
 - Some services bypassed DTOs: RegressionService, IngestionWorkflow and return dataclasses [#4](https://github.com/matt-grain/museum-analysis/issues/4)
 - RegressionService depends on HarmonizationService, usually I tend to do not create inter-services dependencies and the harness enforces that but this regression service is a Workflow by essence so it is acceptable
