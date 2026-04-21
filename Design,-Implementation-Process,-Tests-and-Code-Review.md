@@ -111,11 +111,7 @@ Comments:
 
 #### Notebook
 
- 
-
-
-
-
+ - Bug found on the list of cities, only 26 were displayed instead of 42 due to City naming discrepancy. Fixed applied.
 
 
 ### Appendices
