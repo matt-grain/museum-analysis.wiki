@@ -97,7 +97,7 @@ Comments:
 - IngestionWorkflow repository dependencies are well injected and used to call the repository CRUD, rollback supported.
 - In Repositories (thru SQLAlchemy) I noticed: 
    - no configuration for the SQLAlchemy's QueuePool. Ok for this assignment.
-   - the lack of exception management even if SQLAlchemy is managing some of them, a a BaseRepository that wraps execute/scalars in a decorator converting OperationalError → DatabaseUnavailableError, IntegrityError -> DataConsistencyError is required. (#1)[https://github.com/matt-grain/museum-analysis/issues/1]
+   - the lack of exception management even if SQLAlchemy is managing some of them, a a BaseRepository that wraps execute/scalars in a decorator converting OperationalError → DatabaseUnavailableError, IntegrityError -> DataConsistencyError is required. [#1](https://github.com/matt-grain/museum-analysis/issues/1)
    - some SELECT queries are paginated, some are not and some other are partially paginated. It makes sense for this dataset, but not scalable [#3](https://github.com/matt-grain/museum-analysis/issues/3)
 - SQLAlchemy models are well defined, one unique_index missing [#7](https://github.com/matt-grain/museum-analysis/issues/7)
 
